@@ -66,8 +66,6 @@ def thermo_chrom_df(data_file: str,
     inj_info = sections["Injection Information"]
     chrom_info = sections["Chromatogram Data Information"]
 
-    print(inj_info)
-
     def rm_ths_sep(col):
         if type(col) != str:
             return col
