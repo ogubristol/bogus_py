@@ -86,7 +86,7 @@ def thermo_chrom_df(data_file: str,
     }, inplace=True)
 
     chrom_df.loc[:, "sample_id"] = inj_info["Name"]
-    chrom_df.loc[:, "sample_id"] = dt.strptime(inj_info["Inject Time"], r"%d/%m/%Y %H:%M:%S %z")
+    chrom_df.loc[:, "sample_starttime"] = dt.strptime(inj_info["Inject Time"], r"%d/%m/%Y %H:%M:%S %z")
     chrom_df.loc[:, "sample_method"] = inj_info["Instrument Method"]
 
     return chrom_df
