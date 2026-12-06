@@ -95,7 +95,7 @@ def HP_chrom_df(data_file: str,
     chrom_df = pd.DataFrame(raw_signal, columns=["response_raw"])
     if signal_correction:
         chrom_df["response_pA"] = chrom_df["response_raw"] * signal_correction
-    chrom_df["retention_time_min"] = round(1 / (sample_rate_Hz * 60), 3)
+    chrom_df["retention_time_min"] = chrom_df.index.values * round(1 / (sample_rate_Hz * 60), 3)
     chrom_df["sample_id"] = header["sample_id"]
     chrom_df["sample_starttime"] = dt.strptime(header["inj_time"],
                                                r"%d %b %y  %I:%M %p")
