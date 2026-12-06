@@ -4,7 +4,8 @@ from datetime import datetime as dt
 import struct
 
 
-def agilent_chrom_df(data_directory: str):
+def agilent_chrom_df(data_directory: str,
+                     chromatogram_file: str = "FID1A.ch"):
     """
     Produce a dataframe containing raw chromatographic data from an Agilent GC-FID
     `Filename.D` directory.
@@ -14,7 +15,7 @@ def agilent_chrom_df(data_directory: str):
     """
 
     parsed_directory = rb.read(data_directory)
-    chromatography_file = parsed_directory.get_file("FID1A.ch")
+    chromatography_file = parsed_directory.get_file(chromatogram_file)
 
     file_info = chromatography_file.metadata
     unit = file_info["unit"]
