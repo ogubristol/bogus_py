@@ -87,7 +87,24 @@ def thermo_chrom_df(data_file: str,
     return chrom_df
 
 
-def decode_HP_chemserver(data_file):
+def HP_chrom_df(data_file: str,
+                signal_correction: float = 1.333,
+                sample_rate_Hz: float = 5.0):
+
+    header, raw_signal = decode_HP_chemserver(data_file)
+    chrom_df = pd.DataFrame(raw_signal, columns=["response_raw"])
+    if signal_correction:
+        chrom_df["response_pA"] = chrom_df["response_raw"] * signal_correction
+    chrom_df["retention_time_min"] = round(1 / (sample_rate_Hz * 60), 3)
+    chrom_df["sample_id"] = header["sample_id"]
+    chrom_df["sample_starttime"] = dt.strptime(header["inj_time"],
+                                               r"%d %b %y  %I:%M %p")
+    chrom_df["sample_method"] = header["method"]
+
+    return chrom_df
+
+
+def decode_HP_chemserver(data_file: str):
     """
     Decode `.d` files produced by HP ChemServer (old HP GC-FIDs).
 
@@ -111,8 +128,9 @@ def decode_HP_chemserver(data_file):
     d = open(data_file, 'rb').read()  # Open the file as a continuous string of bytes
 
     # Use the function above to extract file metadata from known points in the header
-    hdr = {'title': extr_hdr(d, 0x04), 'sample': extr_hdr(d, 0x18), 'operator': extr_hdr(d, 0x94),
-           'date': extr_hdr(d, 0xb2), 'instrument': extr_hdr(d, 0xd0), 'method': extr_hdr(d, 0xe4)}
+    hdr = {'title': extr_hdr(d, 0x04), 'sample_id': extr_hdr(d, 0x18),
+           'operator': extr_hdr(d, 0x94), 'inj_time': extr_hdr(d, 0xb2),
+           'instrument': extr_hdr(d, 0xd0), 'method': extr_hdr(d, 0xe4)}
 
     # The header seems to contain the max and min signal values during the run.
     # If these match the max and min of the full decoded data we know we have decoded properly.
