@@ -89,8 +89,7 @@ def thermo_chrom_df(data_file: str,
 
 
 def old_chemstation_chrom_df(data_file: str,
-                             signal_correction: float = 1.333,
-                             sample_rate_Hz: float = 5.0):
+                             signal_correction: float = 1.333):
     """
     Produce a dataframe containing raw chromatographic data from an older ChemStation `.d` data file
     (software older than version B.02.01, including everything before the rebrand to Agilent).
@@ -98,14 +97,15 @@ def old_chemstation_chrom_df(data_file: str,
     run information from these files.
 
     :param data_file: Path to the relevant `.d` file.
-    :param signal_correction: Scalar to apply to the raw data to convert to pA. Leave as default
-    value if unsure.
     :param sample_rate_Hz: If known, the sample rate in Hz.
     :returns: A Pandas DataFrame with one row per chromatographic timepoint.
     """
 
     header, raw_signal = decode_old_chemstation(data_file)
     chrom_df = pd.DataFrame(raw_signal, columns=["response_raw"])
+
+    sample_rate_Hz = round(1000 * len(raw_signal) / header['end_ret_time_ms'], 3)
+
     if signal_correction:
         chrom_df["response_pA"] = chrom_df["response_raw"] * signal_correction
     chrom_df["retention_time_min"] = chrom_df.index.values * 1 / (sample_rate_Hz * 60)
