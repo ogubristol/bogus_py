@@ -88,11 +88,23 @@ def thermo_chrom_df(data_file: str,
     return chrom_df
 
 
-def HP_chrom_df(data_file: str,
-                signal_correction: float = 1.333,
-                sample_rate_Hz: float = 5.0):
+def old_chemstation_chrom_df(data_file: str,
+                             signal_correction: float = 1.333,
+                             sample_rate_Hz: float = 5.0):
+    """
+    Produce a dataframe containing raw chromatographic data from an older ChemStation `.d` data file
+    (software older than version B.02.01, including everything before the rebrand to Agilent).
+    See also `decode_old_chemstation` for how this decoding is performed and how to obtain other
+    run information from these files.
 
-    header, raw_signal = decode_HP_chemserver(data_file)
+    :param data_file: Path to the relevant `.d` file.
+    :param signal_correction: Scalar to apply to the raw data to convert to pA. Leave as default
+    value if unsure.
+    :param sample_rate_Hz: If known, the sample rate in Hz.
+    :returns: A Pandas DataFrame with one row per chromatographic timepoint.
+    """
+
+    header, raw_signal = decode_old_chemstation(data_file)
     chrom_df = pd.DataFrame(raw_signal, columns=["response_raw"])
     if signal_correction:
         chrom_df["response_pA"] = chrom_df["response_raw"] * signal_correction
@@ -106,9 +118,12 @@ def HP_chrom_df(data_file: str,
     return chrom_df
 
 
-def decode_HP_chemserver(data_file: str):
+def decode_old_chemstation(data_file: str):
     """
-    Decode `.d` files produced by HP ChemServer (old HP GC-FIDs).
+    Decode GC-FID `.d` files produced by older ChemStation software (before version B.02.01,
+    including everything before the rebrand to Agilent).
+    These are single files, as opposed to the `.D` data directories produced by more modern
+    software.
 
     .. note::
         The full header decoding was aided by a forum post containing the structure of HP
