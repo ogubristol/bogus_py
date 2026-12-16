@@ -111,6 +111,9 @@ def old_chemstation_chrom_df(data_file: str,
     chrom_df["retention_time_min"] = chrom_df.index.values * 1 / (sample_rate_Hz * 60)
     chrom_df = chrom_df.round({"retention_time_min": 3})
     chrom_df["sample_id"] = header["sample_id"]
+    # ChemStation apparently uses non-standard datetime encoding
+    if header["inj_time"][11:13] == "00":
+        header["inj_time"] = header["inj_time"][:11] + "12" + header["inj_time"][13:]
     chrom_df["sample_starttime"] = dt.strptime(header["inj_time"],
                                                r"%d %b %y  %I:%M %p")
     chrom_df["sample_method"] = header["method_file"]
