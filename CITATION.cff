@@ -1,0 +1,29 @@
+# This CITATION.cff file was generated with cffinit.
+# Visit https://bit.ly/cffinit to generate yours today!
+
+cff-version: 1.2.0
+title: BOGUS_Py
+message: >-
+  If you use this software, please cite it using the
+  metadata from this file.
+type: software
+authors:
+  - given-names: Nick Bramley
+    family-names: Hall
+    email: nick.b.hall@bristol.ac.uk
+    affiliation: University of Bristol
+    orcid: 'https://orcid.org/0009-0005-5818-0264'
+  - name: 'Organic Geochemistry Unit, University of Bristol'
+    address: 'School of Chemistry, Cantock''s Close'
+    city: Bristol
+    country: GB
+    post-code: BS8 1TS
+    website: 'https://www.bristol.ac.uk/chemistry/research/ogu/'
+repository-code: 'https://github.com/ogubristol/bogus_py'
+abstract: >+
+  A Python package developed by the Organic Geochemistry
+  Unit at the University of Bristol to help process data,
+  predominantly from gas chromatograph-coupled instruments –
+  including from isotope ratio mass spectrometry (IRMS)
+  instruments.
+
