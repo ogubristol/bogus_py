@@ -104,12 +104,12 @@ def old_chemstation_chrom_df(data_file: str,
     header, raw_signal = decode_old_chemstation(data_file)
     chrom_df = pd.DataFrame(raw_signal, columns=["response_raw"])
 
-    sample_rate_Hz = round(1000 * len(raw_signal) / header['end_ret_time_ms'], 3)
+    sample_rate_Hz = 1000 * len(raw_signal) / header['end_ret_time_ms'], 3
 
     if signal_correction:
         chrom_df["response_pA"] = chrom_df["response_raw"] * signal_correction
     chrom_df["retention_time_min"] = chrom_df.index.values * 1 / (sample_rate_Hz * 60)
-    chrom_df.round({"retention_time_min": 3})
+    chrom_df = chrom_df.round({"retention_time_min": 3})
     chrom_df["sample_id"] = header["sample_id"]
     chrom_df["sample_starttime"] = dt.strptime(header["inj_time"],
                                                r"%d %b %y  %I:%M %p")
